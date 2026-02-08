@@ -201,10 +201,16 @@ while (running):
     #     choice = int(input(player.get_choices()))
 
 
-with open("Outcomes.txt", "a") as f:
-    f.write(f"{outcome}\n")
-f.close()
 
-with open("Outcomes.txt", 'r') as f:
-    print(f.read())
-f.close
+
+def save_outcome():
+    with open("adventure_outcomes.txt", "a") as f:
+        f.write(f"{outcome}\n")
+    f.close()
+def read_outcomes():
+    with open("adventure_outcomes.txt", 'r') as f:
+        print(f.read())
+    f.close
+
+save_outcome()
+read_outcomes()
